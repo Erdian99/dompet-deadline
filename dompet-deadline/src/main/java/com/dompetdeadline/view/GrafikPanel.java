@@ -2,14 +2,11 @@ package com.dompetdeadline.view;
 
 import javax.swing.*;
 import java.awt.*;
-import java.text.NumberFormat;
 import java.util.LinkedHashMap;
-import java.util.Locale;
 import java.util.Map;
 
 public class GrafikPanel extends JPanel {
     private Map<String, Long> dataPengeluaran = new LinkedHashMap<>();
-    private final NumberFormat rupiahFormat = NumberFormat.getCurrencyInstance(new Locale("id", "ID"));
 
     public GrafikPanel() {
         setPreferredSize(new Dimension(600, 260));
@@ -18,7 +15,7 @@ public class GrafikPanel extends JPanel {
 
     public void setData(Map<String, Long> dataBaru) {
         this.dataPengeluaran = (dataBaru != null) ? dataBaru : new LinkedHashMap<>();
-        repaint();
+        repaint(); 
     }
 
     @Override
@@ -40,8 +37,8 @@ public class GrafikPanel extends JPanel {
         if (areaLebar <= 0 || areaTinggi <= 0) return;
 
         g2.setColor(UIManager.getColor("Label.foreground"));
-        g2.drawLine(padKiri, padAtas, padKiri, height - padBawah); 
-        g2.drawLine(padKiri, height - padBawah, width - padKanan, height - padBawah); 
+        g2.drawLine(padKiri, padAtas, padKiri, height - padBawah); // Sumbu Y
+        g2.drawLine(padKiri, height - padBawah, width - padKanan, height - padBawah); // Sumbu X
 
         if (dataPengeluaran.isEmpty()) {
             g2.setFont(new Font("SansSerif", Font.ITALIC, 13));
@@ -80,7 +77,6 @@ public class GrafikPanel extends JPanel {
             int x = padKiri + (index * slotLebar) + (slotLebar - barLebar) / 2;
             int y = (height - padBawah) - barTinggi;
 
-            // Gambar batang
             g2.setColor(paletWarna[index % paletWarna.length]);
             g2.fillRoundRect(x, y, barLebar, barTinggi, 8, 8);
 
